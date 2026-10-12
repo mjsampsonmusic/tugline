@@ -1,0 +1,15 @@
+name dusty_air
+description Twenty times the normal rate of false single returns from dust. Noise filtering must prevent nuisance stops.
+map ../maps/warehouse.map
+duration 110
+start H 180
+
+option dust 0.01
+job 1 load
+job 2 unload
+job 3 none
+
+expect state_not_visited PROTECTIVE_STOP
+expect jobs_completed 3
+
+covers SR-005

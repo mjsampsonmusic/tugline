@@ -1,0 +1,20 @@
+name weak_drive
+description A dragging brake makes a drive run 40 percent slow. Following error trips a fault stop. After the repair the fleet resets the fault and resumes.
+map ../maps/warehouse.map
+duration 70
+start H 180
+
+job 1 load
+event 8.5 motor_gain 0.6
+event 14.0 motor_gain 1.0
+event 15.0 fleet_reset
+event 16.0 fleet_resume
+
+expect fault_raised DRIVE_TRACKING
+expect fault_not_raised OVERSPEED
+expect state_visited FAULT
+expect stopped_by 12.0
+expect moving_at 18.0
+expect jobs_completed 1
+
+covers SR-016

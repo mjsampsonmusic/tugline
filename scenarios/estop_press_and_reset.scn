@@ -1,0 +1,22 @@
+name estop_press_and_reset
+description E-stop pressed at full speed. Released, then reset, then resumed by the fleet manager.
+map ../maps/warehouse.map
+duration 60
+start H 180
+
+job 1 load
+
+event 8.5 estop_press
+event 11.0 estop_release
+event 12.0 estop_reset
+event 14.0 fleet_resume
+
+expect no_collision
+expect state_visited ESTOP
+expect stopped_by 9.6
+expect max_speed_between 9.6 14.0 0.005
+expect moving_at 15.5
+expect jobs_completed 1
+expect final_state IDLE
+
+covers SR-009 SR-010

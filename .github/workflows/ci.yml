@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.compiler }} ${{ matrix.build }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: gcc
+            cxx: g++
+            build: Release
+            sanitize: OFF
+          - compiler: clang
+            cxx: clang++
+            build: Release
+            sanitize: OFF
+          - compiler: gcc
+            cxx: g++
+            build: RelWithDebInfo
+            sanitize: ON
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Configure
+        run: >
+          cmake -S . -B build -G Ninja
+          -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          -DCMAKE_BUILD_TYPE=${{ matrix.build }}
+          -DTUGLINE_WERROR=ON
+          -DTUGLINE_SANITIZE=${{ matrix.sanitize }}
+      - name: Build
+        run: cmake --build build
+      - name: Unit, integration, and scenario tests
+        run: ctest --test-dir build --output-on-failure -j 4
+      - name: Run every scenario and keep the logs
+        if: matrix.compiler == 'gcc' && matrix.sanitize == 'OFF'
+        run: ./build/tugsim scenarios/*.scn --out runs
+      - name: Upload run logs
+        if: matrix.compiler == 'gcc' && matrix.sanitize == 'OFF'
+        uses: actions/upload-artifact@v4
+        with:
+          name: scenario-runs
+          path: runs/
+
+  tools-and-traceability:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python packages
+        run: pip install pytest matplotlib
+      - name: Python tool tests
+        run: pytest -q tests/python
+      - name: Every safety requirement is implemented and verified
+        run: python tools/traceability.py --check

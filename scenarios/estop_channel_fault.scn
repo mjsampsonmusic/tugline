@@ -1,0 +1,24 @@
+name estop_channel_fault
+description One e-stop channel opens on its own (a broken wire). The vehicle stops, flags the discrepancy, and refuses a reset until both channels have opened together.
+map ../maps/warehouse.map
+duration 60
+start H 180
+
+job 1 load
+
+event 8.5 estop_ch1 open
+event 9.5 estop_ch1 closed
+event 10.0 estop_reset
+event 11.0 estop_press
+event 11.5 estop_release
+event 12.0 estop_reset
+event 13.0 fleet_resume
+
+expect state_visited ESTOP
+expect fault_raised ESTOP_DISCREPANCY
+expect stopped_by 9.7
+expect max_speed_between 9.7 13.0 0.005
+expect moving_at 14.5
+expect jobs_completed 1
+
+covers SR-009 SR-011

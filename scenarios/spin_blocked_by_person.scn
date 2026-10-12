@@ -1,0 +1,18 @@
+name spin_blocked_by_person
+description The vehicle must turn around at D2, but a person is walking past within its swept circle. It waits until they are clear.
+map ../maps/warehouse.map
+duration 110
+start H 180
+
+job 1 load
+job 2 unload
+job 3 none
+
+pedestrian passerby 20.2 7.0 23.0 7.0 0.3 55.0
+
+expect no_collision
+expect min_clearance 0.10
+expect state_visited PROTECTIVE_STOP
+expect jobs_completed 3
+
+covers SR-019

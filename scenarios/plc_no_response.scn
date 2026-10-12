@@ -1,0 +1,17 @@
+name plc_no_response
+description The conveyor PLC at station 1 never answers. The transfer times out, the rollers stay off, and the vehicle moves on to its next job.
+map ../maps/warehouse.map
+duration 70
+start H 180
+
+option silent_station 1
+job 1 load
+job 3 none
+
+expect fault_raised HANDSHAKE_TIMEOUT
+expect jobs_failed 1
+expect jobs_completed 1
+expect max_speed_between 21.0 23.5 0.005
+expect final_state IDLE
+
+covers SR-017 SR-018

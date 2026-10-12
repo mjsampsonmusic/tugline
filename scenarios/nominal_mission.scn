@@ -1,0 +1,23 @@
+name nominal_mission
+description Pick up at P1, drop off at D2, return home. No people, no faults.
+map ../maps/warehouse.map
+duration 110
+start H 180
+
+job 1 load
+job 2 unload
+job 3 none
+
+expect no_collision
+expect min_clearance 0.25
+expect jobs_completed 3
+expect jobs_failed 0
+expect final_state IDLE
+expect state_not_visited PROTECTIVE_STOP
+expect state_not_visited FAULT
+expect zone_speed_ok WALKWAY
+expect fault_not_raised HANDSHAKE_TIMEOUT
+expect fault_not_raised OVERSPEED
+expect fault_not_raised DRIVE_TRACKING
+
+covers SR-005 SR-017 SR-020 SR-022

@@ -1,0 +1,15 @@
+name walkway_safety_layer_only
+description Navigation ignores zones on purpose. The safety layer alone must still hold the walkway speed limit.
+map ../maps/warehouse.map
+duration 70
+start H 180
+
+option nav_zone_awareness off
+job 1 load
+job 2 unload
+
+expect zone_speed_ok WALKWAY
+expect no_collision
+expect jobs_completed 2
+
+covers SR-007

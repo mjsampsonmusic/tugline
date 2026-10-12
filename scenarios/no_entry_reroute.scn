@@ -1,0 +1,13 @@
+name no_entry_reroute
+description The direct route to R13 runs through the MAINT no-entry zone. The planner must go around it.
+map ../maps/warehouse.map
+duration 80
+start H 0
+
+job 4 none
+
+expect zone_not_entered MAINT
+expect jobs_completed 1
+expect no_collision
+
+covers SR-008

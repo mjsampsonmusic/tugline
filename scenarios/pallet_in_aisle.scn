@@ -1,0 +1,22 @@
+name pallet_in_aisle
+description A pallet is left in the lower aisle. The vehicle must stop short of it, hold, and resume only after the aisle has been clear for a full second.
+map ../maps/warehouse.map
+duration 75
+start H 180
+
+job 1 load
+job 2 unload
+
+box pallet 11.8 2.4 13.0 3.6
+event 40.0 remove_box pallet
+
+expect no_collision
+expect min_clearance 0.12
+expect state_visited PROTECTIVE_STOP
+expect stopped_by 39.0
+expect max_speed_between 39.0 40.95 0.01
+expect moving_at 42.5
+expect jobs_completed 2
+expect final_state IDLE
+
+covers SR-001 SR-003 SR-004 SR-006

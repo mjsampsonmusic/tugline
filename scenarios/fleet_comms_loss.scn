@@ -1,0 +1,18 @@
+name fleet_comms_loss
+description The fleet manager heartbeat drops out for two seconds while the vehicle is at full speed.
+map ../maps/warehouse.map
+duration 60
+start H 180
+
+job 1 load
+
+event 8.0 heartbeat_loss 2.0
+
+expect fault_raised FLEET_COMMS_LOST
+expect state_visited PROTECTIVE_STOP
+expect stopped_by 10.2
+expect max_speed_between 10.2 10.95 0.005
+expect moving_at 12.0
+expect jobs_completed 1
+
+covers SR-006 SR-014

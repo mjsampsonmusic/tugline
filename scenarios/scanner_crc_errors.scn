@@ -1,0 +1,18 @@
+name scanner_crc_errors
+description The scanner link corrupts every frame for one second. Bad frames are rejected by CRC and the vehicle stops until good data returns.
+map ../maps/warehouse.map
+duration 60
+start H 180
+
+job 1 load
+
+event 8.0 scan_corrupt 1.0
+
+expect fault_raised SCAN_CRC_ERROR
+expect fault_raised SCAN_STALE
+expect state_visited PROTECTIVE_STOP
+expect stopped_by 9.8
+expect moving_at 12.0
+expect jobs_completed 1
+
+covers SR-013

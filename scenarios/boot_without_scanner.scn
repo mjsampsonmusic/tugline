@@ -1,0 +1,15 @@
+name boot_without_scanner
+description The safety scanner is unplugged at power-on. The self-test must fail and the vehicle must never move.
+map ../maps/warehouse.map
+duration 10
+start H 180
+
+option disconnect scanner
+job 1 load
+
+expect fault_raised SELF_TEST_FAILED
+expect final_state FAULT
+expect state_not_visited AUTO
+expect max_speed_between 0 10 0.0
+
+covers SR-020

@@ -1,0 +1,16 @@
+name drive_feedback_loss
+description Wheel feedback frames stop arriving. The vehicle cannot trust its odometry and makes a controlled fault stop.
+map ../maps/warehouse.map
+duration 30
+start H 180
+
+job 1 load
+event 8.5 feedback_loss 0.5
+
+expect fault_raised DRIVE_FEEDBACK_LOST
+expect fault_not_raised OVERSPEED
+expect final_state FAULT
+expect stopped_by 11.0
+expect no_collision
+
+covers SR-021

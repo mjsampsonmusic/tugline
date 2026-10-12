@@ -1,0 +1,16 @@
+name motor_runaway
+description A drive starts running 50 percent faster than commanded. Speed monitoring catches it and brakes.
+map ../maps/warehouse.map
+duration 30
+start H 180
+
+job 1 load
+event 8.5 motor_gain 1.5
+
+expect fault_raised OVERSPEED
+expect state_visited FAULT
+expect final_state FAULT
+expect stopped_by 11.0
+expect no_collision
+
+covers SR-015

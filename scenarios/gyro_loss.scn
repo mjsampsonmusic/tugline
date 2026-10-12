@@ -1,0 +1,13 @@
+name gyro_loss
+description The gyro drops out for 20 seconds. Odometry falls back to the wheel encoders and the job still finishes.
+map ../maps/warehouse.map
+duration 60
+start H 180
+
+job 1 load
+event 4.0 imu_loss 20.0
+
+expect fault_raised IMU_LOST
+expect state_not_visited FAULT
+expect jobs_completed 1
+expect no_collision

@@ -1,0 +1,60 @@
+# Demo warehouse, 32 m x 16 m. Units are meters and meters per second.
+#
+#   y=13  L13 ---- H ---------- M13 ----[MAINT]---- R13     upper aisle
+#          |                     |                    |
+#   y=8   L8 ----------------- M8 ------ D2 -------- R8     middle aisle
+#          |                     |                    |
+#   y=3   L3 ------ P1 -------- M3 ------------------ R3     lower aisle
+#
+#   x=2 left cross aisle, x=15 pedestrian walkway, x=28 right cross aisle
+
+bounds -1 0 31 16
+
+# Racking between the aisles.
+rack rack_A1 5 5 13 6
+rack rack_A2 17 5 25 6
+rack rack_B1 5 10 13 11
+rack rack_B2 17 10 25 11
+
+# Fixed conveyors beside the two transfer stations (side transfer).
+rack conveyor_P1 8.4 1.0 9.6 2.0
+rack conveyor_D2 20.4 9.0 21.6 9.8
+
+# Zones.
+zone WALKWAY pedestrian 13 0 17 16 0.5
+zone DOCK_DOOR speed 26.5 0 29.5 16 1.0
+zone MAINT noentry 19.5 12 23 14.5
+
+node L3 2 3
+node P1 9 3
+node M3 15 3
+node R3 28 3
+node L8 2 8
+node M8 15 8
+node D2 21 8
+node R8 28 8
+node L13 2 13
+node H 6 13
+node M13 15 13
+node R13 28 13
+
+edge L3 P1
+edge P1 M3
+edge M3 R3
+edge L8 M8
+edge M8 D2
+edge D2 R8
+edge L13 H
+edge H M13
+edge M13 R13
+edge L3 L8
+edge L8 L13
+edge M3 M8
+edge M8 M13
+edge R3 R8
+edge R8 R13
+
+station 1 P1 conveyor
+station 2 D2 conveyor
+station 3 H none
+station 4 R13 none

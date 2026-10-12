@@ -1,0 +1,19 @@
+name pedestrian_crossing
+description A person walks down the walkway and across the lower aisle just ahead of the vehicle.
+map ../maps/warehouse.map
+duration 75
+start H 180
+
+job 1 load
+job 2 unload
+
+pedestrian walker 14.5 6.0 14.5 0.3 0.6 26.2
+
+expect no_collision
+expect min_clearance 0.10
+expect state_visited PROTECTIVE_STOP
+expect zone_speed_ok WALKWAY
+expect jobs_completed 2
+expect final_state IDLE
+
+covers SR-001 SR-004 SR-006 SR-007
